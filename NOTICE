@@ -1,0 +1,9 @@
+JMeter XML TCP Sampler
+Copyright 2026 ZalmonZhang
+
+This product is licensed under the Apache License, Version 2.0.
+
+This distribution does not bundle Apache JMeter or RSyntaxTextArea. The plugin
+is compiled against Apache JMeter 5.6.3 (Apache License 2.0) and RSyntaxTextArea
+3.3.4 (BSD 3-Clause), both provided by the JMeter runtime. Their licenses and
+notices remain with those projects.

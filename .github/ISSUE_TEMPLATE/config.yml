@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/ZalmonZhang/jmeter-xml-tcp-sampler/security/advisories/new
+    about: Report security issues privately. Do not open a public issue.
+  - name: Documentation
+    url: https://github.com/ZalmonZhang/jmeter-xml-tcp-sampler/tree/main/docs
+    about: Read the protocol and JMX property reference before opening an issue.

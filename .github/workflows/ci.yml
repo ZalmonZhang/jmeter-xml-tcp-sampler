@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Java ${{ matrix.java }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['17', '21']
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+
+      - name: Build and test
+        run: mvn -B -ntp verify
+
+      - name: Verify Java 8 bytecode
+        run: |
+          javap -verbose -classpath target/classes com.zai.jmeter.sampler.XMLTCPSampler \
+            | grep -q 'major version: 52'
+
+      - name: Upload plugin jar
+        if: matrix.java == '21'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jmeter-xml-tcp-sampler
+          path: target/jmeter-xml-tcp-sampler-*.jar
+          if-no-files-found: error
+          retention-days: 7

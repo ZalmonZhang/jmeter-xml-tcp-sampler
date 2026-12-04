@@ -1,0 +1,43 @@
+# Build outputs
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.ear
+
+# JMeter run artifacts
+*.jtl
+jmeter.log
+report/
+html_report/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.jks
+local.properties

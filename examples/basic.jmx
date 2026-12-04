@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="XML TCP Sampler - Basic">
+      <stringProp name="TestPlan.comments">Minimal example: one virtual user, three iterations, 127.0.0.1:19000, response saved for JTL reporting.</stringProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.tearDown_on_shutdown">true</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="TestPlan.user_define_classpath"></stringProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="XML TCP Users">
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">3</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads">1</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+        <boolProp name="ThreadGroup.scheduler">false</boolProp>
+        <stringProp name="ThreadGroup.duration"></stringProp>
+        <stringProp name="ThreadGroup.delay"></stringProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+      </ThreadGroup>
+      <hashTree>
+        <com.zai.jmeter.sampler.XMLTCPSampler guiclass="com.zai.jmeter.sampler.XMLTCPSamplerGui" testclass="com.zai.jmeter.sampler.XMLTCPSampler" testname="XML TCP Query">
+          <stringProp name="XMLTCPSampler.server">127.0.0.1</stringProp>
+          <stringProp name="XMLTCPSampler.port">19000</stringProp>
+          <stringProp name="XMLTCPSampler.connectionMode">short</stringProp>
+          <stringProp name="XMLTCPSampler.lengthMode">decimal</stringProp>
+          <intProp name="XMLTCPSampler.lengthDigits">8</intProp>
+          <boolProp name="XMLTCPSampler.lengthIncludesSelf">false</boolProp>
+          <stringProp name="XMLTCPSampler.terminator">CRLF</stringProp>
+          <stringProp name="XMLTCPSampler.requestEncoding">UTF-8</stringProp>
+          <stringProp name="XMLTCPSampler.connectTimeout">20000</stringProp>
+          <stringProp name="XMLTCPSampler.responseTimeout">60000</stringProp>
+          <boolProp name="XMLTCPSampler.saveResponse">true</boolProp>
+          <stringProp name="XMLTCPSampler.request">&lt;request&gt;
+   &lt;header&gt;
+      &lt;service&gt;SVC_QUERY&lt;/service&gt;
+      &lt;seqNo&gt;${__counter(FALSE,)}&lt;/seqNo&gt;
+      &lt;msgId&gt;${__UUID}&lt;/msgId&gt;
+      &lt;token&gt;esb-demo-token&lt;/token&gt;
+   &lt;/header&gt;
+   &lt;body&gt;
+      &lt;acctNo&gt;6222020200000001&lt;/acctNo&gt;
+   &lt;/body&gt;
+&lt;/request&gt;</stringProp>
+        </com.zai.jmeter.sampler.XMLTCPSampler>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
